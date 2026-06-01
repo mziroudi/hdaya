@@ -1,0 +1,55 @@
+---
+description: Rules for building and maintaining Hdaya
+globs: "**/*"
+---
+
+You are helping build Hdaya — a Tauri 2 + React desktop overlay app.
+
+# Stack
+- Tauri 2 (Rust) for native capabilities
+- React 18 + TypeScript for frontend
+- Vite as build tool
+- Framer Motion for animations
+- Zustand for state
+- Tailwind + CSS custom properties for styling
+
+# Design System — ALWAYS FOLLOW THIS
+- ALL surfaces use the liquid glass style: rgba backgrounds, backdrop-filter blur, subtle borders
+- Use CSS variables defined in index.css (--glass-bg, --glass-border, --accent, etc.)
+- Font: Geist for UI, Geist Mono for AI response text
+- Animations: Framer Motion spring physics (stiffness: 400, damping: 30)
+- Dark theme only. Never use light backgrounds.
+- Accent color: #7B9FFF (blue-purple)
+
+# Architecture Rules
+- Screenshots are taken on hotkey press, BEFORE the window is shown
+- Vision analysis starts immediately in parallel with user typing
+- All AI calls go directly from the frontend to the user's LLM provider
+- No backend server. No telemetry. No analytics.
+- Settings are stored on disk via @tauri-apps/plugin-store
+- The overlay window is transparent, always-on-top, no decorations
+
+# Code Style
+- Functional components only, no class components
+- Custom hooks for all Tauri interactions (useScreenshot, useHotkey, etc.)
+- Zustand store is the single source of truth
+- Tauri commands are called only from hooks, never directly from components
+- All async operations have loading + error states in the store
+
+# File Naming
+- Components: PascalCase (Overlay.tsx)
+- Hooks: camelCase with 'use' prefix (useScreenshot.ts)
+- Utilities: camelCase (llm.ts, vision.ts)
+- Types: index.ts inside /types
+
+# When writing Rust (src-tauri/src/)
+- Use Tauri 2 APIs (not v1)
+- All heavy work (screenshot, app detection) happens on Rust side
+- Emit events to frontend instead of blocking command calls where possible
+- Handle all platform differences (macOS vs Windows) inside Rust
+
+# Priority Order When Unsure
+1. Does it feel instant? (performance)
+2. Does it look like glass? (design)
+3. Does it work without internet? (local models)
+4. Can the community add to it? (open source friendliness)

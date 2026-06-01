@@ -1,0 +1,9 @@
+node_modules/
+sidecar/node_modules/
+dist/
+src-tauri/target/
+*.log
+.env
+.hdaya-settings.json
+.DS_Store
+Thumbs.db
